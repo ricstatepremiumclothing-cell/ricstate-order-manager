@@ -1,0 +1,13 @@
+RICSTATE ORDER DESK — COMPLETE PACKAGE
+Included: index.html, PWA manifest, offline service worker, app icons, GitHub Pages deploy workflow.
+
+To publish using your GitHub repository:
+1. Extract this ZIP on your phone.
+2. Upload the CONTENTS of this folder to the repository root, including the hidden .github folder. Do not upload only the ZIP.
+3. Commit directly to main.
+4. Open Actions and run "Publish RICSTATE App" if needed.
+5. When successful, open the Pages URL shown in the workflow run.
+6. In Android Chrome, open the URL > menu ⋮ > Install app / Add to Home screen.
+
+I cannot access or publish to your GitHub account from this chat. Never share your password or access tokens.
+Orders are stored locally on this device/browser. Export CSV and Backup data regularly. This is not multi-device live sync.
