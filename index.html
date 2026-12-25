@@ -4,195 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111111">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 <title>RICSTATE Order Desk</title>
 <style>
-:root{--bg:#f4f3f0;--ink:#171717;--muted:#777;--line:#e5e2dc;--card:#fff;--accent:#b99b68;--green:#246b4b;--red:#a23a35}
+:root{--bg:#f3f3f1;--ink:#171717;--muted:#777;--line:#e5e2dc;--card:#fff;--gold:#c4a875;--dark:#111}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#111;color:#fff;padding:22px 18px 18px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #9f895f;color:#d4bd91;display:grid;place-items:center;font-family:Georgia,serif;font-size:26px}
-.brand b{letter-spacing:3px;font-size:15px}.brand small{display:block;color:#aaa;letter-spacing:1.5px;font-size:9px;margin-top:4px}
-.headrow{display:flex;justify-content:space-between;align-items:end;margin-top:20px}.headrow h1{font-family:Georgia,serif;font-weight:400;font-size:27px;margin:0}.headrow span{color:#c5b18b;font-size:11px;letter-spacing:1px}
-main{max-width:900px;margin:auto;padding:16px 14px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);padding:13px 12px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.7px;text-transform:uppercase}.stat strong{display:block;font-size:20px;margin-top:6px;font-weight:650}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.btn{border:0;border-radius:9px;padding:12px 14px;font-weight:650;font-size:12px;cursor:pointer}.primary{background:#171717;color:#fff}.light{background:#fff;border:1px solid var(--line);color:#222}.gold{background:#d2bd94;color:#171717}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px}.panel h2{font-size:14px;margin:0 0 13px;letter-spacing:.3px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:10px;color:#6c6962;text-transform:uppercase;letter-spacing:.7px}input,select,textarea{width:100%;border:1px solid #dedbd4;background:#fcfbf9;border-radius:8px;padding:11px 10px;font:inherit;font-size:13px;color:#171717;min-width:0}textarea{min-height:65px;resize:vertical}
-.toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input{flex:1}.toolbar select{max-width:145px}
-.order{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:9px;background:#fff}.order-top{display:flex;justify-content:space-between;gap:10px}.order-name{font-weight:700;font-size:14px}.order-date{color:var(--muted);font-size:11px;margin-top:3px}.price{font-weight:750;font-size:14px;white-space:nowrap}.meta{font-size:12px;color:#57534d;line-height:1.6;margin-top:9px}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:700;background:#eee9df;color:#66563a;margin-top:7px}.pill.delivered{background:#e4f1e9;color:#246b4b}.pill.cancelled{background:#f7e7e5;color:#a23a35}.order-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.mini{padding:7px 10px;font-size:11px;border-radius:7px;border:1px solid var(--line);background:#faf9f6}
-.empty{text-align:center;padding:25px;color:#777;font-size:13px}.hint{font-size:11px;color:#777;line-height:1.5}.hidden{display:none!important}.footer{text-align:center;color:#999;font-size:10px;padding:12px}
-.report-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.report-controls .field.full{grid-column:1/-1}.report-note{font-size:11px;color:#777;line-height:1.5;margin:10px 0 0}
-@media(min-width:650px){main{padding-top:22px}.formgrid{grid-template-columns:repeat(3,1fr)}.field.full{grid-column:span 3}.stats{max-width:560px}.order-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.order{margin:0}}
-/* PDF report print layout */
-#printReport{display:none}
- #printReport[aria-hidden="false"]{
- display:block;
- background:#fff;
- max-width:900px;
- margin:16px auto;
- padding:24px;
- border:1px solid #e5e2dc;
- border-radius:12px;
- overflow-x:auto;
- }
-@media print{
- @page{size:A4;margin:14mm}
- body{background:#fff!important;color:#171717!important}
- body>*{display:none!important}
- #printReport{display:block!important;font-family:Arial,sans-serif;color:#171717}
- .pdf-head{border-bottom:3px solid #b99b68;padding-bottom:14px;margin-bottom:18px}
- .pdf-brand{font-family:Georgia,serif;font-size:24px;letter-spacing:4px;font-weight:bold}
- .pdf-sub{font-size:9px;letter-spacing:2px;color:#777;margin-top:4px}
- .pdf-title{font-family:Georgia,serif;font-size:25px;margin:22px 0 5px;font-weight:normal}
- .pdf-period{font-size:11px;color:#666}
- .pdf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
- .pdf-stat{border:1px solid #ddd;padding:11px;border-radius:5px}
- .pdf-stat small{display:block;font-size:8px;color:#777;text-transform:uppercase;letter-spacing:1px}
- .pdf-stat strong{display:block;font-size:17px;margin-top:6px}
- .pdf-section{font-size:11px;font-weight:bold;letter-spacing:1px;margin:22px 0 8px;border-bottom:1px solid #d8d1c5;padding-bottom:6px}
- .pdf-status{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;margin-bottom:14px}
- .pdf-status span{padding:5px 8px;background:#f2f0eb;border-radius:3px}
- table{width:100%;border-collapse:collapse;font-size:9px}
- th{background:#171717!important;color:#fff!important;text-align:left;padding:8px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- td{border-bottom:1px solid #e5e2dc;padding:7px 6px;vertical-align:top}
- tr{break-inside:avoid}
- .pdf-footer{border-top:1px solid #ddd;margin-top:22px;padding-top:8px;color:#888;font-size:8px;display:flex;justify-content:space-between}
- .no-print{display:none!important}
-}
+header{background:#111;color:#fff;padding:17px 16px 14px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px}.mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:26px Georgia}.brand b{letter-spacing:3px;font-size:15px}.brand small{display:block;color:#aaa;letter-spacing:2px;font-size:8px;margin-top:3px}.headrow{display:flex;justify-content:space-between;align-items:end;margin-top:13px}.headrow h1{font:26px Georgia;margin:0}.headrow span{color:var(--gold);font-size:9px;letter-spacing:1px}
+main{max-width:980px;margin:auto;padding:16px 14px 100px}.page{display:none}.page.active{display:block}.section-title{font:22px Georgia;margin:4px 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.stat{background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:.8px;text-transform:uppercase}.stat strong{display:block;font-size:20px;margin-top:6px}.stat em{font-style:normal;font-size:10px;color:#888}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 14px;text-align:left;min-height:108px;color:#171717;cursor:pointer}.tile .ico{font-size:21px;color:#a88b58}.tile b{display:block;margin-top:12px;font-size:13px}.tile small{display:block;color:#888;font-size:10px;margin-top:4px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.panel h2{font-size:13px;margin:0 0 12px;letter-spacing:.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{border:0;border-radius:8px;padding:11px 13px;font-weight:650;font-size:11px;cursor:pointer}.primary{background:#171717;color:#fff}.light{background:#fff;border:1px solid var(--line);color:#222}.gold{background:#cdb78c;color:#171717}.danger{background:#f8e9e7;color:#923a34}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:9px;color:#777;text-transform:uppercase;letter-spacing:.7px}input,select,textarea{width:100%;border:1px solid #dedbd4;background:#fcfbf9;border-radius:8px;padding:11px 10px;font:inherit;font-size:13px;color:#171717;min-width:0}textarea{min-height:60px}
+.toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input{flex:1}.toolbar select{max-width:145px}.order{border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:9px;background:#fff}.order-top{display:flex;justify-content:space-between;gap:8px}.order-name{font-weight:700;font-size:13px}.muted{color:#777;font-size:11px}.price{font-weight:750;font-size:13px;white-space:nowrap}.meta{font-size:11px;color:#57534d;line-height:1.6;margin-top:8px}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:9px;font-weight:700;background:#eee9df;color:#66563a;margin-top:7px}.pill.Delivered{background:#e4f1e9;color:#246b4b}.pill.Cancelled{background:#f7e7e5;color:#a23a35}.mini{padding:7px 9px;font-size:10px;border-radius:7px;border:1px solid var(--line);background:#faf9f6;margin:8px 5px 0 0}.empty{text-align:center;padding:24px;color:#888;font-size:12px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10;border-top:1px solid #333}.bottomnav button{background:none;border:0;color:#aaa;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;flex:1}.bottomnav button span{font-size:18px}.bottomnav button.active{color:#d2ba8c}
+.note{font-size:10px;color:#888;line-height:1.5}.hidden{display:none!important}#printReport{display:none}
+@media(min-width:650px){main{padding-top:22px}.stats{grid-template-columns:repeat(4,1fr)}.tiles{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:repeat(3,1fr)}.field.full{grid-column:span 3}.order-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.order{margin:0}.bottomnav{max-width:700px;left:50%;transform:translateX(-50%);border-radius:14px 14px 0 0}}
+@media print{@page{size:A4;margin:14mm}body{background:#fff!important}body>*{display:none!important}#printReport{display:block!important;font-family:Arial;color:#171717}.pdf-head{border-bottom:3px solid #b99b68;padding-bottom:12px}.pdf-brand{font: bold 24px Georgia;letter-spacing:4px}.pdf-sub{font-size:9px;letter-spacing:2px;color:#777}.pdf-title{font:25px Georgia;margin:20px 0 5px}.pdf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.pdf-stat{border:1px solid #ddd;padding:10px}.pdf-stat small{display:block;font-size:8px;color:#777}.pdf-stat strong{font-size:16px}table{width:100%;border-collapse:collapse;font-size:9px}th{background:#171717!important;color:white!important;text-align:left;padding:7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{border-bottom:1px solid #ddd;padding:7px}.pdf-section{font-size:11px;font-weight:bold;margin:18px 0 7px}}
 </style>
 </head>
 <body>
-<header>
- <div class="brand"><div class="mark">R</div><div><b>RICSTATE</b><small>ORDER MANAGEMENT</small></div></div>
- <div class="headrow"><h1>Order Desk</h1><span>PRIVATE BUSINESS TOOL</span></div>
-</header>
+<header><div class="brand"><div class="mark">R</div><div><b>RICSTATE</b><small>BEYOND<br>ORDINARY</small></div></div><div class="headrow"><h1 id="pageHeading">Dashboard</h1><span>ORDER DESK</span></div></header>
 <main>
- <section class="stats">
-  <div class="stat"><small>Total orders</small><strong id="totalOrders">0</strong></div>
-  <div class="stat"><small>Revenue</small><strong id="revenue">Rs. 0</strong></div>
-  <div class="stat"><small>To dispatch</small><strong id="pending">0</strong></div>
- </section>
- <div class="actions">
-  <button class="btn primary" onclick="newOrder()">＋ New order</button>
-  <button class="btn light" onclick="exportCSV()">Export CSV</button>
-  <button class="btn light" onclick="backup()">Backup data</button>
-  <button class="btn light" onclick="document.getElementById('restoreFile').click()">Restore</button>
-  <input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restoreData(event)">
+<section class="page active" id="home">
+ <h2 class="section-title">Good business starts here.</h2><p class="sub">Your RICSTATE operations at a glance.</p>
+ <div class="stats"><div class="stat"><small>Total orders</small><strong id="statOrders">0</strong><em>All recorded orders</em></div><div class="stat"><small>Net revenue</small><strong id="statRevenue">Rs. 0</strong><em>Excluding cancelled</em></div><div class="stat"><small>To dispatch</small><strong id="statPending">0</strong><em>Open orders</em></div><div class="stat"><small>Units sold</small><strong id="statUnits">0</strong><em>Excluding cancelled</em></div></div>
+ <h2 class="section-title" style="font-size:17px;margin:20px 0 10px">Quick actions</h2>
+ <div class="tiles">
+  <button class="tile" onclick="showPage('new')"><span class="ico">＋</span><b>New Order</b><small>Create a customer order</small></button>
+  <button class="tile" onclick="showPage('orders')"><span class="ico">⌕</span><b>Search Orders</b><small>Find and manage orders</small></button>
+  <button class="tile" onclick="showPage('delivery')"><span class="ico">↗</span><b>Track Delivery</b><small>Courier and tracking details</small></button>
+  <button class="tile" onclick="showPage('stock')"><span class="ico">▣</span><b>Stock Manager</b><small>Manage product quantities</small></button>
+  <button class="tile" onclick="showPage('reports')"><span class="ico">▤</span><b>Reports</b><small>PDF and sales summaries</small></button>
+  <button class="tile" onclick="showPage('settings')"><span class="ico">⚙</span><b>Backup & Export</b><small>Protect and export your data</small></button>
  </div>
+ <section class="panel" style="margin-top:14px"><h2>RECENT ORDERS</h2><div id="recentOrders"></div></section>
+</section>
 
- <section class="panel">
-  <h2>PDF REPORTS</h2>
-  <div class="report-controls">
-   <div class="field"><label>Report period</label><select id="reportPeriod" onchange="updateReportDates()"><option value="today">Today</option><option value="week">This week</option><option value="month" selected>This month</option><option value="all">All orders</option><option value="custom">Custom date range</option></select></div>
-   <div class="field"><label>Order status</label><select id="reportStatus"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div>
-   <div class="field"><label>From date</label><input type="date" id="reportFrom" disabled></div>
-   <div class="field"><label>To date</label><input type="date" id="reportTo" disabled></div>
-  </div>
-  <div class="actions" style="margin:12px 0 0">
-   <button class="btn gold" onclick="exportPDF()">Export PDF report</button>
-   <button class="btn light" onclick="previewReport()">Preview report</button>
-  </div>
-  <p class="report-note">PDF export opens your device's print screen. Choose “Save as PDF” to save or share the report. Revenue is calculated from non-cancelled orders. Profit is not shown because product cost is not currently recorded in this app.</p>
- </section>
+<section class="page" id="new"><h2 class="section-title">New order</h2><p class="sub">Enter customer and product details.</p>
+ <section class="panel"><h2 id="formTitle">ORDER DETAILS</h2><form id="orderForm"><input type="hidden" id="editId"><div class="formgrid">
+ <div class="field"><label>Order date</label><input id="date" type="date" required></div><div class="field"><label>Customer name</label><input id="name" required></div><div class="field"><label>Phone / WhatsApp</label><input id="phone" type="tel"></div><div class="field full"><label>Delivery address</label><textarea id="address" required></textarea></div><div class="field"><label>Item</label><input id="item" placeholder="T-shirt / Hoodie" required></div><div class="field"><label>Colour</label><input id="colour"></div><div class="field"><label>Size</label><input id="size" placeholder="M / L / XL"></div><div class="field"><label>Quantity</label><input id="qty" type="number" min="1" value="1" required></div><div class="field"><label>Total price (LKR)</label><input id="price" type="number" min="0" required></div><div class="field"><label>Payment</label><select id="payment"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Paid</option><option>KOKO</option><option>Other</option></select></div><div class="field"><label>Courier</label><input id="courier"></div><div class="field"><label>Tracking number</label><input id="tracking"></div><div class="field"><label>Order status</label><select id="status"><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div><div class="field full"><label>Notes</label><textarea id="notes"></textarea></div></div><div class="actions"><button class="btn primary" type="submit">Save order</button><button class="btn light" type="button" onclick="resetForm()">Clear</button></div></form></section>
+</section>
 
- <section class="panel" id="editor">
-  <h2 id="formTitle">ADD NEW ORDER</h2>
-  <form id="orderForm">
-   <input type="hidden" id="editId">
-   <div class="formgrid">
-    <div class="field"><label>Order date</label><input id="date" type="date" required></div>
-    <div class="field"><label>Customer name</label><input id="name" placeholder="Customer name" required></div>
-    <div class="field"><label>Phone / WhatsApp</label><input id="phone" type="tel" placeholder="07XXXXXXXX"></div>
-    <div class="field full"><label>Delivery address</label><textarea id="address" placeholder="House number, street, town..." required></textarea></div>
-    <div class="field"><label>Item</label><input id="item" placeholder="T-shirt / Hoodie..." required></div>
-    <div class="field"><label>Colour</label><input id="colour" placeholder="Black"></div>
-    <div class="field"><label>Size</label><input id="size" placeholder="M / L / XL"></div>
-    <div class="field"><label>Quantity</label><input id="qty" type="number" min="1" value="1" required></div>
-    <div class="field"><label>Total price (LKR)</label><input id="price" type="number" min="0" step="1" placeholder="3990" required></div>
-    <div class="field"><label>Payment</label><select id="payment"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Paid</option><option>KOKO</option><option>Other</option></select></div>
-    <div class="field"><label>Courier</label><input id="courier" placeholder="Domex / Prompt X / Other"></div>
-    <div class="field"><label>Tracking number</label><input id="tracking" placeholder="Tracking ID"></div>
-    <div class="field"><label>Order status</label><select id="status"><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div>
-    <div class="field full"><label>Notes</label><textarea id="notes" placeholder="Extra details..."></textarea></div>
-   </div>
-   <div class="actions" style="margin:13px 0 0"><button class="btn primary" type="submit" id="saveBtn">Save order</button><button class="btn light" type="button" onclick="resetForm()">Clear</button></div>
-  </form>
- </section>
- <section class="panel">
-  <h2>ORDERS</h2>
-  <div class="toolbar"><input id="search" placeholder="Search name, item, tracking..." oninput="render()"><select id="filter" onchange="render()"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div>
-  <div id="orders" class="order-list"></div>
- </section>
- <p class="hint">Your order records are saved on this browser/device. Use “Backup data” regularly and keep the downloaded JSON file safe. Clearing browser data may erase orders.</p>
- <div class="footer">RICSTATE · ORDER DESK · LOCAL DATA</div>
+<section class="page" id="orders"><h2 class="section-title">Orders</h2><p class="sub">Search, edit and manage all customer orders.</p><section class="panel"><div class="toolbar"><input id="search" placeholder="Search name, phone, tracking..." oninput="renderOrders()"><select id="filter" onchange="renderOrders()"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div><div id="ordersList"></div></section></section>
+
+<section class="page" id="delivery"><h2 class="section-title">Delivery tracking</h2><p class="sub">Follow dispatched orders and courier references.</p><section class="panel"><input id="deliverySearch" placeholder="Search customer or tracking number" oninput="renderDelivery()"><div id="deliveryList"></div></section></section>
+
+<section class="page" id="stock"><h2 class="section-title">Stock manager</h2><p class="sub">Maintain a simple stock count by product, colour and size.</p><section class="panel"><h2 id="stockFormTitle">ADD STOCK ITEM</h2><form id="stockForm"><input id="stockId" type="hidden"><div class="formgrid"><div class="field"><label>Product</label><input id="stockItem" required placeholder="Premium T-shirt"></div><div class="field"><label>Colour</label><input id="stockColour" placeholder="Black"></div><div class="field"><label>Size</label><input id="stockSize" placeholder="M"></div><div class="field"><label>Quantity</label><input id="stockQty" type="number" min="0" required value="0"></div></div><div class="actions"><button class="btn primary">Save stock</button><button class="btn light" type="button" onclick="resetStock()">Clear</button></div></form></section><section class="panel"><h2>INVENTORY</h2><div id="stockList"></div></section></section>
+
+<section class="page" id="reports"><h2 class="section-title">Business reports</h2><p class="sub">Review order performance and export a printable report.</p><section class="panel"><div class="formgrid"><div class="field"><label>Report period</label><select id="reportPeriod"><option value="today">Today</option><option value="week">This week</option><option value="month" selected>This month</option><option value="all">All orders</option><option value="custom">Custom range</option></select></div><div class="field"><label>Status</label><select id="reportStatus"><option value="">All statuses</option><option>New</option><option>Confirmed</option><option>Packed</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select></div><div class="field"><label>From</label><input type="date" id="reportFrom"></div><div class="field"><label>To</label><input type="date" id="reportTo"></div></div><div class="actions"><button class="btn gold" onclick="exportPDF()">Export PDF report</button><button class="btn light" onclick="previewReport()">Preview report</button></div><div id="reportPreview" class="note"></div><p class="note">Revenue excludes cancelled orders. Profit is not calculated because product cost is not recorded yet.</p></section></section>
+
+<section class="page" id="settings"><h2 class="section-title">Settings & data</h2><p class="sub">Export and protect your business records.</p><section class="panel"><h2>DATA MANAGEMENT</h2><div class="actions"><button class="btn primary" onclick="backup()">Download JSON backup</button><button class="btn light" onclick="exportCSV()">Export orders CSV</button><button class="btn light" onclick="$('restoreFile').click()">Restore backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="restoreData(event)"></div><p class="note">Orders and stock are stored locally in this browser/device. Back up regularly. Restoring a backup replaces current order records.</p></section><section class="panel"><h2>ABOUT RICSTATE ORDER DESK</h2><div style="font:22px Georgia;letter-spacing:4px">RICSTATE</div><div class="note" style="letter-spacing:2px">BEYOND<br>ORDINARY</div><p class="note">Private business management tool · Single-device data storage.</p></section></section>
 </main>
-
-<section id="printReport" aria-hidden="true"></section>
-
+<nav class="bottomnav">
+<button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button><button data-page="orders" onclick="showPage('orders')"><span>▤</span>Orders</button><button data-page="new" onclick="showPage('new')"><span>＋</span>New</button><button data-page="stock" onclick="showPage('stock')"><span>▣</span>Stock</button><button data-page="reports" onclick="showPage('reports')"><span>▥</span>Reports</button>
+</nav>
+<section id="printReport"></section>
 <script>
-const KEY='ricstate_orders_v1';let orders=JSON.parse(localStorage.getItem(KEY)||'[]');
-const $=id=>document.getElementById(id);const money=n=>'Rs. '+Number(n||0).toLocaleString('en-LK');
-function persist(){localStorage.setItem(KEY,JSON.stringify(orders));render()}
-function newOrder(){resetForm();$('editor').scrollIntoView({behavior:'smooth'})}
-function resetForm(){$('orderForm').reset();$('editId').value='';$('date').value=new Date().toISOString().slice(0,10);$('qty').value=1;$('formTitle').textContent='ADD NEW ORDER';$('saveBtn').textContent='Save order'}
+const KEY='ricstate_orders_v1',STOCKKEY='ricstate_stock_v1';let orders=JSON.parse(localStorage.getItem(KEY)||'[]'),stock=JSON.parse(localStorage.getItem(STOCKKEY)||'[]');
+const $=id=>document.getElementById(id),money=n=>'Rs. '+Number(n||0).toLocaleString('en-LK');
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const names={home:'Dashboard',new:'New Order',orders:'Orders',delivery:'Delivery',stock:'Stock Manager',reports:'Reports',settings:'Settings'};$('pageHeading').textContent=names[id]||'Dashboard';if(id==='home')renderHome();if(id==='orders')renderOrders();if(id==='delivery')renderDelivery();if(id==='stock')renderStock();if(id==='reports')renderReportSummary();window.scrollTo(0,0)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(orders));renderAll()}function persistStock(){localStorage.setItem(STOCKKEY,JSON.stringify(stock));renderStock()}
+function resetForm(){$('orderForm').reset();$('editId').value='';$('date').value=new Date().toISOString().slice(0,10);$('qty').value=1;$('formTitle').textContent='ORDER DETAILS'}
 $('date').value=new Date().toISOString().slice(0,10);
-$('orderForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now());let old=orders.find(x=>x.id===id);let o={id,date:$('date').value,name:$('name').value.trim(),phone:$('phone').value.trim(),address:$('address').value.trim(),item:$('item').value.trim(),colour:$('colour').value.trim(),size:$('size').value.trim(),qty:Number($('qty').value),price:Number($('price').value),payment:$('payment').value,courier:$('courier').value.trim(),tracking:$('tracking').value.trim(),status:$('status').value,notes:$('notes').value.trim(),created:old?.created||Date.now()};if(old)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);persist();resetForm();});
-function edit(id){let o=orders.find(x=>x.id===id);if(!o)return;Object.keys(o).forEach(k=>{if($(k))$(k).value=o[k]});$('editId').value=id;$('formTitle').textContent='EDIT ORDER';$('saveBtn').textContent='Update order';$('editor').scrollIntoView({behavior:'smooth'})}
-function del(id){if(confirm('Delete this order?')){orders=orders.filter(x=>x.id!==id);persist()}}
-function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;let list=orders.filter(o=>(!f||o.status===f)&&[o.name,o.item,o.phone,o.tracking,o.address].join(' ').toLowerCase().includes(q));$('totalOrders').textContent=orders.length;$('revenue').textContent=money(orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+Number(o.price||0),0));$('pending').textContent=orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)).length;$('orders').innerHTML=list.length?list.map(o=>`<article class="order"><div class="order-top"><div><div class="order-name">${esc(o.name)}</div><div class="order-date">${esc(o.date)} · ${esc(o.phone||'No phone')}</div></div><div class="price">${money(o.price)}</div></div><div class="meta"><b>${esc(o.item)}</b> · Qty ${o.qty}${o.colour?' · '+esc(o.colour):''}${o.size?' · '+esc(o.size):''}<br>📍 ${esc(o.address)}<br>Payment: ${esc(o.payment)}${o.courier?' · Courier: '+esc(o.courier):''}${o.tracking?'<br>Tracking: <b>'+esc(o.tracking)+'</b>':''}${o.notes?'<br>Note: '+esc(o.notes):''}</div><span class="pill ${o.status==='Delivered'?'delivered':o.status==='Cancelled'?'cancelled':''}">${esc(o.status)}</span><div class="order-actions"><button class="mini" onclick="edit('${o.id}')">Edit</button><button class="mini" onclick="del('${o.id}')">Delete</button><button class="mini" onclick="copyTracking('${o.id}')">Copy tracking</button></div></article>`).join(''):'<div class="empty">No orders yet. Tap “New order” to add your first order.</div>'}
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();let id=$('editId').value||String(Date.now()),old=orders.find(x=>x.id===id);let o={id,date:$('date').value,name:$('name').value.trim(),phone:$('phone').value.trim(),address:$('address').value.trim(),item:$('item').value.trim(),colour:$('colour').value.trim(),size:$('size').value.trim(),qty:Number($('qty').value),price:Number($('price').value),payment:$('payment').value,courier:$('courier').value.trim(),tracking:$('tracking').value.trim(),status:$('status').value,notes:$('notes').value.trim(),created:old?.created||Date.now()};if(old)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);persist();resetForm();showPage('orders');alert('Order saved')});
+function editOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;['date','name','phone','address','item','colour','size','qty','price','payment','courier','tracking','status','notes'].forEach(k=>$(k).value=o[k]??'');$('editId').value=id;$('formTitle').textContent='EDIT ORDER';showPage('new')}
+function deleteOrder(id){if(confirm('Delete this order?')){orders=orders.filter(x=>x.id!==id);persist()}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function copyTracking(id){let o=orders.find(x=>x.id===id);if(o?.tracking)navigator.clipboard?.writeText(o.tracking).then(()=>alert('Tracking number copied')).catch(()=>alert(o.tracking));else alert('No tracking number added yet')}
+function orderCard(o){return `<article class="order"><div class="order-top"><div><div class="order-name">${esc(o.name)}</div><div class="muted">${esc(o.date)} · ${esc(o.phone||'No phone')}</div></div><div class="price">${money(o.price)}</div></div><div class="meta"><b>${esc(o.item)}</b> · Qty ${o.qty}${o.colour?' · '+esc(o.colour):''}${o.size?' · '+esc(o.size):''}<br>${esc(o.address)}<br>${esc(o.payment)}${o.courier?' · '+esc(o.courier):''}${o.tracking?'<br>Tracking: '+esc(o.tracking):''}</div><span class="pill ${esc(o.status)}">${esc(o.status)}</span><div><button class="mini" onclick="editOrder('${o.id}')">Edit</button><button class="mini" onclick="deleteOrder('${o.id}')">Delete</button><button class="mini" onclick="copyTracking('${o.id}')">Copy tracking</button></div></article>`}
+function renderOrders(){let q=($('search')?.value||'').toLowerCase(),f=$('filter')?.value||'',list=orders.filter(o=>(!f||o.status===f)&&[o.name,o.item,o.phone,o.tracking,o.address].join(' ').toLowerCase().includes(q));$('ordersList').innerHTML=list.length?list.map(orderCard).join(''):'<div class="empty">No matching orders.</div>'}
+function renderHome(){let valid=orders.filter(o=>o.status!=='Cancelled');$('statOrders').textContent=orders.length;$('statRevenue').textContent=money(valid.reduce((s,o)=>s+Number(o.price||0),0));$('statPending').textContent=orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)).length;$('statUnits').textContent=valid.reduce((s,o)=>s+Number(o.qty||0),0);$('recentOrders').innerHTML=orders.length?orders.slice(0,4).map(orderCard).join(''):'<div class="empty">No orders yet. Start with New Order.</div>'}
+function renderDelivery(){let q=($('deliverySearch')?.value||'').toLowerCase(),list=orders.filter(o=>['Dispatched','Delivered'].includes(o.status)||o.tracking).filter(o=>[o.name,o.phone,o.tracking,o.courier].join(' ').toLowerCase().includes(q));$('deliveryList').innerHTML=list.length?list.map(o=>`<div class="order"><b>${esc(o.name)}</b><div class="meta">${esc(o.courier||'Courier not added')} · ${esc(o.tracking||'No tracking ID')}<br>${esc(o.phone||'')} · ${esc(o.address||'')}</div><span class="pill ${esc(o.status)}">${esc(o.status)}</span><div><button class="mini" onclick="editOrder('${o.id}')">Update order</button><button class="mini" onclick="copyTracking('${o.id}')">Copy tracking</button></div></div>`).join(''):'<div class="empty">No delivery records found.</div>'}
+function copyTracking(id){let o=orders.find(x=>x.id===id);if(o?.tracking&&navigator.clipboard?.writeText){navigator.clipboard.writeText(o.tracking).then(()=>alert('Tracking copied')).catch(()=>alert(o.tracking))}else alert(o?.tracking||'No tracking number')}
+function resetStock(){$('stockForm').reset();$('stockId').value='';$('stockQty').value=0;$('stockFormTitle').textContent='ADD STOCK ITEM'}
+$('stockForm').addEventListener('submit',e=>{e.preventDefault();let id=$('stockId').value||String(Date.now()),item={id,name:$('stockItem').value.trim(),colour:$('stockColour').value.trim(),size:$('stockSize').value.trim(),qty:Number($('stockQty').value)},i=stock.findIndex(x=>x.id===id);if(i>=0)stock[i]=item;else stock.unshift(item);persistStock();resetStock();alert('Stock saved')});
+function renderStock(){$('stockList').innerHTML=stock.length?stock.map(s=>`<div class="order"><div class="order-top"><b>${esc(s.name)}</b><b>${Number(s.qty)} units</b></div><div class="muted">${esc(s.colour)} · ${esc(s.size)}</div><button class="mini" onclick="editStock('${s.id}')">Edit</button><button class="mini" onclick="deleteStock('${s.id}')">Delete</button></div>`).join(''):'<div class="empty">No stock items added yet.</div>'}
+function editStock(id){let s=stock.find(x=>x.id===id);if(!s)return;$('stockId').value=id;$('stockItem').value=s.name;$('stockColour').value=s.colour;$('stockSize').value=s.size;$('stockQty').value=s.qty;$('stockFormTitle').textContent='EDIT STOCK ITEM';window.scrollTo(0,0)}
+function deleteStock(id){if(confirm('Delete this stock item?')){stock=stock.filter(x=>x.id!==id);persistStock()}}
 function exportCSV(){if(!orders.length){alert('No orders to export');return}let cols=['date','name','phone','address','item','colour','size','qty','price','payment','courier','tracking','status','notes'];let csv=[cols.join(','),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'ricstate-orders.csv')}
-function backup(){download(new Blob([JSON.stringify(orders,null,2)],{type:'application/json'}),'ricstate-orders-backup.json')}
-function restoreData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();if(confirm('Replace current orders with backup?')){orders=data;persist();alert('Backup restored')}}catch{alert('Invalid backup file')}e.target.value=''};r.readAsText(file)}
-function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-
-function isoLocal(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
-function updateReportDates(){
- const p=$('reportPeriod').value,now=new Date();let from,to=isoLocal(now);
- if(p==='today')from=to;
- else if(p==='week'){const d=new Date(now);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);from=isoLocal(d)}
- else if(p==='month')from=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-01`;
- else if(p==='all'){from='';to=''}
- else {from=$('reportFrom').value||to;to=$('reportTo').value||to}
- $('reportFrom').disabled=p!=='custom';$('reportTo').disabled=p!=='custom';
- if(p!=='custom'){$('reportFrom').value=from;$('reportTo').value=to}
-}
-function getReportOrders(){
- const p=$('reportPeriod').value;let from=$('reportFrom').value,to=$('reportTo').value;
- if(p==='all'){from='';to=''}
- const status=$('reportStatus').value;
- return orders.filter(o=>(!from||o.date>=from)&&(!to||o.date<=to)&&(!status||o.status===status)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-}
-function formatDate(s){if(!s)return '—';const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
-function periodLabel(){const p=$('reportPeriod').value;if(p==='today')return 'Today · '+formatDate($('reportFrom').value);if(p==='week')return 'This week · '+formatDate($('reportFrom').value)+' – '+formatDate($('reportTo').value);if(p==='month')return 'This month · '+formatDate($('reportFrom').value)+' – '+formatDate($('reportTo').value);if(p==='all')return 'All recorded orders';return formatDate($('reportFrom').value)+' – '+formatDate($('reportTo').value)}
-function buildReport(){
- const list=getReportOrders(),valid=list.filter(o=>o.status!=='Cancelled'),revenue=valid.reduce((s,o)=>s+Number(o.price||0),0),units=valid.reduce((s,o)=>s+Number(o.qty||0),0);
- const counts={};['New','Confirmed','Packed','Dispatched','Delivered','Cancelled'].forEach(s=>counts[s]=list.filter(o=>o.status===s).length);
- const rows=list.length?list.map(o=>`<tr><td>${esc(formatDate(o.date))}</td><td><b>${esc(o.name)}</b><br>${esc(o.phone||'')}</td><td>${esc(o.item)}${o.colour?' · '+esc(o.colour):''}${o.size?' · '+esc(o.size):''}<br>Qty: ${Number(o.qty||0)}</td><td>${esc(o.payment||'')}</td><td>${esc(o.status||'')}</td><td style="text-align:right;white-space:nowrap">${money(o.price)}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:22px;color:#777">No orders found for this report period.</td></tr>';
- return `<div class="pdf-head"><div class="pdf-brand">RICSTATE</div><div class="pdf-sub">BEYOND ORDINARY · ORDER MANAGEMENT</div><h1 class="pdf-title">Business Report</h1><div class="pdf-period">${esc(periodLabel())}${$('reportStatus').value?' · Status: '+esc($('reportStatus').value):' · All statuses'}</div></div>
- <div class="pdf-stats"><div class="pdf-stat"><small>Orders in report</small><strong>${list.length}</strong></div><div class="pdf-stat"><small>Net order revenue</small><strong>${money(revenue)}</strong></div><div class="pdf-stat"><small>Units sold (excl. cancelled)</small><strong>${units}</strong></div></div>
- <div class="pdf-section">ORDER STATUS SUMMARY</div><div class="pdf-status">${Object.entries(counts).map(([k,v])=>`<span>${esc(k)}: <b>${v}</b></span>`).join('')}</div>
- <div class="pdf-section">ORDER DETAILS</div><table><thead><tr><th>Date</th><th>Customer</th><th>Item</th><th>Payment</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead><tbody>${rows}</tbody></table>
- <div class="pdf-footer"><span>RICSTATE · PRIVATE BUSINESS REPORT</span><span>Generated ${new Date().toLocaleString('en-GB')}</span></div>`;
-}
-function previewReport(){
- const list=getReportOrders();if(!list.length){if(!confirm('No orders match this report. Preview an empty report?'))return}
- $('printReport').innerHTML=buildReport();$('printReport').setAttribute('aria-hidden','false');
- $('printReport').scrollIntoView({behavior:'smooth'});
-}
-function exportPDF(){
- const list=getReportOrders();if(!list.length){if(!confirm('No orders match this report. Create an empty PDF report?'))return}
- $('printReport').innerHTML=buildReport();$('printReport').setAttribute('aria-hidden','false');
- window.print();
-}
-window.addEventListener('afterprint',()=>{$('printReport').setAttribute('aria-hidden','true')});
-$('reportPeriod').addEventListener('change',updateReportDates);
-$('reportFrom').addEventListener('change',()=>{if($('reportPeriod').value==='custom'&&$('reportTo').value&&$('reportFrom').value>$('reportTo').value)$('reportTo').value=$('reportFrom').value});
-$('reportTo').addEventListener('change',()=>{if($('reportPeriod').value==='custom'&&$('reportFrom').value&&$('reportTo').value<$('reportFrom').value)$('reportFrom').value=$('reportTo').value});
-updateReportDates();
-render();
+function backup(){download(new Blob([JSON.stringify({orders,stock},null,2)],{type:'application/json'}),'ricstate-full-backup.json')}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);let incoming=Array.isArray(d)?d:d.orders;if(!Array.isArray(incoming))throw Error();if(confirm('Replace current orders and stock with this backup?')){orders=incoming;stock=Array.isArray(d.stock)?d.stock:stock;localStorage.setItem(KEY,JSON.stringify(orders));localStorage.setItem(STOCKKEY,JSON.stringify(stock));renderAll();alert('Backup restored')}}catch{alert('Invalid backup file')}e.target.value=''};r.readAsText(f)}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200)}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function reportOrders(){let p=$('reportPeriod').value,now=new Date(),from=$('reportFrom').value,to=$('reportTo').value;if(p==='today')from=to=iso(now);if(p==='week'){let d=new Date(now);d.setDate(d.getDate()-((d.getDay()+6)%7));from=iso(d);to=iso(now)}if(p==='month'){from=iso(new Date(now.getFullYear(),now.getMonth(),1));to=iso(now)}if(p==='all')from=to='';let st=$('reportStatus').value;return orders.filter(o=>(!from||o.date>=from)&&(!to||o.date<=to)&&(!st||o.status===st)).sort((a,b)=>(a.date||'').localeCompare(b.date||''))}
+function renderReportSummary(){let list=reportOrders(),valid=list.filter(o=>o.status!=='Cancelled');$('reportPreview').textContent=`${list.length} orders · ${money(valid.reduce((s,o)=>s+Number(o.price||0),0))} net revenue · ${valid.reduce((s,o)=>s+Number(o.qty||0),0)} units sold`}
+function buildReport(){let list=reportOrders(),valid=list.filter(o=>o.status!=='Cancelled'),rev=valid.reduce((s,o)=>s+Number(o.price||0),0),units=valid.reduce((s,o)=>s+Number(o.qty||0),0);return `<div class="pdf-head"><div class="pdf-brand">RICSTATE</div><div class="pdf-sub">BEYOND · ORDINARY</div><h1 class="pdf-title">Business Report</h1><div>${esc($('reportPeriod').selectedOptions[0].text)} · ${new Date().toLocaleDateString('en-GB')}</div></div><div class="pdf-stats"><div class="pdf-stat"><small>Orders</small><strong>${list.length}</strong></div><div class="pdf-stat"><small>Net revenue</small><strong>${money(rev)}</strong></div><div class="pdf-stat"><small>Units sold</small><strong>${units}</strong></div></div><div class="pdf-section">ORDER DETAILS</div><table><thead><tr><th>Date</th><th>Customer</th><th>Item</th><th>Status</th><th>Amount</th></tr></thead><tbody>${list.map(o=>`<tr><td>${esc(o.date)}</td><td>${esc(o.name)}<br>${esc(o.phone)}</td><td>${esc(o.item)} · ${esc(o.colour)} · ${esc(o.size)}<br>Qty ${o.qty}</td><td>${esc(o.status)}</td><td>${money(o.price)}</td></tr>`).join('')||'<tr><td colspan="5">No orders found.</td></tr>'}</tbody></table>`}
+function previewReport(){$('printReport').innerHTML=buildReport();$('reportPreview').innerHTML='<b>Preview ready.</b> Scroll down to view the report.';$('printReport').style.display='block';$('printReport').style.background='#fff';$('printReport').style.padding='20px';$('printReport').style.margin='14px';$('printReport').scrollIntoView({behavior:'smooth'})}
+function exportPDF(){$('printReport').innerHTML=buildReport();window.print()}
+$('reportPeriod').addEventListener('change',renderReportSummary);$('reportStatus').addEventListener('change',renderReportSummary);
+function renderAll(){renderHome();renderOrders();renderDelivery();renderStock();renderReportSummary()}
+renderAll();
 </script>
-</body>
-</html>
+</body></html>
