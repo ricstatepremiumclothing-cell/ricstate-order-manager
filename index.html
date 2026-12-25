@@ -26,6 +26,16 @@ main{max-width:900px;margin:auto;padding:16px 14px 90px}.stats{display:grid;grid
 @media(min-width:650px){main{padding-top:22px}.formgrid{grid-template-columns:repeat(3,1fr)}.field.full{grid-column:span 3}.stats{max-width:560px}.order-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.order{margin:0}}
 /* PDF report print layout */
 #printReport{display:none}
+ #printReport[aria-hidden="false"]{
+ display:block;
+ background:#fff;
+ max-width:900px;
+ margin:16px auto;
+ padding:24px;
+ border:1px solid #e5e2dc;
+ border-radius:12px;
+ overflow-x:auto;
+ }
 @media print{
  @page{size:A4;margin:14mm}
  body{background:#fff!important;color:#171717!important}
